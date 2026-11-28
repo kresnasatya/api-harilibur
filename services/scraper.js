@@ -38,8 +38,8 @@ async function getDaftarHariLibur(year) {
                     let splitTextContent = textContent.split(".");
                     let trimSplitTextContent = splitTextContent.map((s) => String.prototype.trim.apply(s));
                     let item = {
-                        holiday_date: `${year}-${zeroPad(x)}-${trimSplitTextContent[0]}`,
-                        formatted_holiday_date: new Date(`${year}-${zeroPad(x)}-${trimSplitTextContent[0]}`),
+                        holiday_date: `${year}-${zeroPad(x)}-${zeroPad(trimSplitTextContent[0])}`,
+                        formatted_holiday_date: new Date(`${year}-${zeroPad(x)}-${zeroPad(trimSplitTextContent[0])}`),
                         holiday_name: trimSplitTextContent[1],
                         is_national_holiday: true
                     };
@@ -55,8 +55,8 @@ async function getDaftarHariLibur(year) {
                     for (let key of keywordFakultatif) {
                         if (trimSplitTextContent[1].includes(key)) {
                             let item = {
-                                holiday_date: `${year}-${zeroPad(x)}-${trimSplitTextContent[0]}`,
-                                formatted_holiday_date: new Date(`${year}-${zeroPad(x)}-${trimSplitTextContent[0]}`),
+                                holiday_date: `${year}-${zeroPad(x)}-${zeroPad(trimSplitTextContent[0])}`,
+                                formatted_holiday_date: new Date(`${year}-${zeroPad(x)}-${zeroPad(trimSplitTextContent[0])}`),
                                 holiday_name: trimSplitTextContent[1],
                                 is_national_holiday: false
                             };
